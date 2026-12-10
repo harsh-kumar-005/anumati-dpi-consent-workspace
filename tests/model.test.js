@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {initial,transition} from '../src/model.js';
+const submit={type:'submit',role:'Host',resource:'r1',token:'mock'};
+test('only host can submit eligible resource',()=>{assert.equal(transition(initial,{...submit,role:'Guest'}),initial);assert.equal(transition(initial,{...submit,resource:'r2'}),initial);assert.equal(transition(initial,submit).token,'mock')});
+test('both roles can save a decision after submission',()=>{for(const role of ['Host','Guest'])for(const status of ['Approved','Rejected']){const s=transition(initial,submit);assert.equal(transition(s,{type:'decide',role,status}).status,status)}});
+test('no decision before submission or after final decision',()=>{const a={type:'decide',role:'Guest',status:'Approved'};assert.equal(transition(initial,a),initial);const s=transition(transition(initial,submit),a);assert.equal(transition(s,{...a,status:'Rejected'}),s)});
+test('revocation is terminal for either role',()=>{for(const role of ['Host','Guest']){const s=transition(initial,{type:'revoke',role});assert.equal(s.revoked,true);assert.equal(transition(s,submit),s);assert.equal(transition(s,{type:'decide',role,status:'Approved'}),s)}});

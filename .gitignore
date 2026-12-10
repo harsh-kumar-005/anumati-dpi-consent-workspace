@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.expo/
+.env*
+
+*.log
+
+DEMO_GUIDE.md
+prepare-submission.ps1
+publish.ps1
