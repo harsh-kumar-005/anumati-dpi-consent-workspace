@@ -1,4 +1,4 @@
-﻿# AnumatiDPI â€” Consent workspace
+﻿# AnumatiDPI- Consent workspace
 
 React frontend prototype for LIC Insurance (Host) and Kaveri Hospital (Guest). Exchanges mock consent artefacts, never patient data.
 
